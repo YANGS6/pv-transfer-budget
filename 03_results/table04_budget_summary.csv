@@ -1,0 +1,9 @@
+﻿budget_days,scratch_nrmse,transfer_nrmse,gain_five_site_pct,gain_six_site_pct,site_min_pct,site_max_pct,n_sites,basis
+7,1.0356,0.8103,-21.7,-21.7,-26.22,-16.83,6,six-site complete
+14,0.879,0.7866,-10.62,-10.62,-13.02,-7.56,6,six-site complete
+30,0.7629,0.7209,-5.52,-5.52,-7.08,-4.5,6,six-site complete
+60,0.7162,0.6967,-2.65,-2.65,-7.82,-0.03,6,six-site complete
+90,0.7255,0.6985,-3.59,-3.59,-9.6,-0.28,6,six-site complete
+120,0.7291,0.7001,-3.94,-3.94,-6.44,-1.75,6,six-site complete
+150,0.6973,0.6783,-2.74,-1.97,-6.11,-0.38,5,five-site complete case
+180,0.6884,0.6829,-0.88,0.21,-4.77,2.56,5,five-site complete case

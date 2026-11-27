@@ -1,0 +1,15 @@
+# 二进制资产：不做行尾转换、不做文本 diff
+*.png  binary
+*.jpg  binary
+*.svg  text
+*.docx binary
+*.xlsx binary
+*.npz  binary
+*.pdf  binary
+
+# 脚本行尾统一 LF，PowerShell 用 CRLF
+*.py       text eol=lf
+*.md       text eol=lf
+*.csv      text eol=lf
+*.txt      text eol=lf
+*.ps1      text eol=crlf

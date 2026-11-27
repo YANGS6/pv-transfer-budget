@@ -1,0 +1,14 @@
+# Reproducing the archived results
+# Python 3.10+  (developed on 3.11, Windows)
+#
+# GPU is only needed for the training scripts (02/03/04). Everything under
+# 05_statistics and 06_figures runs on CPU in seconds.
+
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+matplotlib>=3.7
+torch>=2.0          # CUDA build recommended; CPU works but is ~10x slower
+python-docx>=1.0    # only needed if you rebuild the manuscript
+Pillow>=10.0        # only needed for image checks
+openpyxl>=3.1       # only needed by the data pipeline (xlsx inputs)

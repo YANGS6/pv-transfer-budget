@@ -1,0 +1,5 @@
+﻿budget_days,cells,per_run_sig_pct,holm_sig_folds_independent,uncorrected_sig,holm_sig_folds_correlated,median_rho
+7,18,95.1,18,18,18,0.947
+14,18,71.0,16,18,13,0.854
+30,18,46.3,10,14,1,0.808
+90,18,48.1,6,12,0,0.502

@@ -1,0 +1,9 @@
+﻿variant,budget,cells,holm,raw
+A_folds_independent,7,18,18,18
+A_folds_independent,14,18,18,18
+A_folds_independent,30,18,10,14
+A_folds_independent,90,18,8,12
+C_folds_fully_correlated,7,18,18,18
+C_folds_fully_correlated,14,18,13,16
+C_folds_fully_correlated,30,18,1,8
+C_folds_fully_correlated,90,18,0,6

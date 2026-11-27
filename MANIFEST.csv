@@ -1,0 +1,81 @@
+﻿category,path,bytes,purpose
+01_paper,01_paper/audit_and_update_20261127.md,4804,第一轮审查记录：尺度泄漏、未播种初始化
+01_paper,01_paper/audit_round2_20261127.md,10588,第二轮审查记录：purge 定义、长预算口径、PatchTST、DM 敏感性
+01_paper,01_paper/paper_sci_draft_zh_expanded_figures.docx,1444927,论文正文（15 页，8 图 8 表）
+01_paper,01_paper/supplementary_zh.docx,302677,补充材料（13 表 3 图）
+02_figures,02_figures/_figure_index.csv,702,图号→题注→文件索引
+02_figures,02_figures/fig01_study_framework.png,111029,图 1 研究框架与证据边界
+02_figures,02_figures/fig01_study_framework.svg,6181,图 1 矢量版
+02_figures,02_figures/fig02_evaluation_protocol.png,136314,图 2 时间切分与两条训练路径
+02_figures,02_figures/fig02_evaluation_protocol.svg,8111,图 2 矢量版
+02_figures,02_figures/fig03_budget_curve.png,320954,图 3 迁移增益随预算变化（核心图）
+02_figures,02_figures/fig04_absolute_error.png,164896,图 4 两臂绝对白昼 nRMSE
+02_figures,02_figures/fig05_per_site_grid.png,112777,图 5 逐站逐预算热力网格
+02_figures,02_figures/fig06_source_spread.png,131181,图 6 三源极差随预算变化
+02_figures,02_figures/fig07_decision_rule.png,247166,图 7 迁移 vs 两种从零参考 + 过拟合检查（标签与 §4.6 对齐）
+02_figures,02_figures/fig08_external_vs_main.png,226445,图 8 外部基准 vs 主矩阵
+03_results,03_results/diagnostics/e2_patchtst_2seed.csv,22271,【废弃】PatchTST 2 seed 误跑
+03_results,03_results/diagnostics/e2_patchtst_oldscale.csv,33356,【废弃】PatchTST 旧尺度
+03_results,03_results/diagnostics/e2c_external_buggy30min.csv,110540,【废弃】外部基准 30 分钟掩码有误
+03_results,03_results/diagnostics/e2c_external_summary_final.csv,474,外部基准汇总（修复版）
+03_results,03_results/diagnostics/table_60_150.csv,1041,60/150 天中间汇总
+03_results,03_results/diagnostics/table_90_120.csv,1027,90/120 天中间汇总
+03_results,03_results/diagnostics/tongfeng_capacity_audit.csv,630,铜峰容量/峰值审查
+03_results,03_results/raw/decision_rule_final.csv,527,决策规则汇总
+03_results,03_results/raw/decision_rule_final_cells.csv,51069,决策规则逐 cell 明细
+03_results,03_results/raw/dm_all.csv,46087,DM 逐 cell 统计与损失差分
+03_results,03_results/raw/dm_all_diffs.npz,2195501,DM 逐窗口损失差分（dm_brown / dm_sensitivity 的输入）
+03_results,03_results/raw/dm_brown_summary.csv,8219,DM 相关加权合并 + Holm
+03_results,03_results/raw/dm_sensitivity.csv,311,DM 折间独立 vs 完全相关两口径
+03_results,03_results/raw/e1_baseline.csv,4971,基线对照
+03_results,03_results/raw/e1c_mdctl.csv,2483,MDCTL-MCI 复现对照
+03_results,03_results/raw/e2_expand_f4.csv,14826,秋季折 7/14/30/90 天（288 行）
+03_results,03_results/raw/e2_expand_long.csv,22134,主矩阵 120/180 天（420 行）
+03_results,03_results/raw/e2_expand_mid.csv,21949,主矩阵 60/150 天（420 行）
+03_results,03_results/raw/e2_expand_s2.csv,22782,错位折 120/180 天（432 行）
+03_results,03_results/raw/e2_expand_val_nrmse.csv,44483,主矩阵 7/14/30/90 天（864 行）
+03_results,03_results/raw/e2_patchtst_seedfix.csv,33377,PatchTST 复核（648 行，3 seed）
+03_results,03_results/raw/e2_scratch_curve_final.csv,73961,从零臂轮次-误差曲线
+03_results,03_results/raw/e2c_external.csv,110003,外部基准（3072 行，修复版）
+03_results,03_results/raw/e2v_nwp_epochs_gpu.csv,2997,NWP 轮次曲线
+03_results,03_results/raw/e2v_nwp_gpu.csv,6201,NWP 气象输入实验
+03_results,03_results/raw/e2v_pool_gpu.csv,7907,多源池化 vs 最佳单源
+03_results,03_results/raw/e2v_sweep_gpu.csv,15767,适配实验：冻结 vs 全参
+03_results,03_results/raw/e2v_sweep_retention_gpu.csv,17839,权重保留度
+03_results,03_results/raw/fleet_coverage.csv,1267,九站数据覆盖与可用率
+03_results,03_results/raw/long5.csv,309,长预算五站/六站汇总
+03_results,03_results/raw/tost_long.csv,291,长预算 TOST 等价性检验
+03_results,03_results/table01_headline_gains.csv,184,总表：八档预算六站/五站增益
+03_results,03_results/table04_budget_summary.csv,632,论文表 4：预算汇总（含绝对误差）
+03_results,03_results/table05_dm_tests.csv,222,论文表 5：DM 检验 + 折间相关敏感性
+03_results,03_results/table06_per_site.csv,1786,论文表 6：逐站逐预算增益
+03_results,03_results/table07_decision_rule.csv,527,论文表 7：迁移 vs 验证段/事后最优从零
+03_results,03_results/table08_external_benchmark.csv,474,论文表 8：外部 8 站基准
+04_code,04_code/01_core/e2_competition.py,6687,外部 8 站基准加载器
+04_code,04_code/01_core/e2_transfer.py,7125,面板加载/GRU/白昼 nRMSE/24h 隔离/铭牌归一化
+04_code,04_code/02_main_matrix/e2_expand_f4.py,6349,秋季折 7/14/30/90 天
+04_code,04_code/02_main_matrix/e2_expand_long.py,6450,主矩阵 120/180 天
+04_code,04_code/02_main_matrix/e2_expand_mid.py,6445,主矩阵 60/150 天
+04_code,04_code/02_main_matrix/e2_expand_s2.py,6539,错位折 120/180 天
+04_code,04_code/02_main_matrix/e2_expand_val_nrmse.py,6327,主矩阵 7/14/30/90 天
+04_code,04_code/03_backbone_and_external/e2_patchtst_seedfix.py,5290,PatchTST-lite 复核
+04_code,04_code/03_backbone_and_external/e2c_external.py,6463,外部基准 8 站留一
+04_code,04_code/04_decision_rule/decision_rule_final.py,3592,决策规则汇总
+04_code,04_code/04_decision_rule/e2_scratch_curve_final.py,3477,从零臂轮次曲线
+04_code,04_code/05_statistics/analyze_tost.py,2525,TOST 等价性检验
+04_code,04_code/05_statistics/dm_all_gpu.py,6162,DM 检验（逐 cell）
+04_code,04_code/05_statistics/dm_brown.py,3863,相关加权 Stouffer + Holm
+04_code,04_code/05_statistics/dm_sensitivity.py,4102,DM 折间相关敏感性
+04_code,04_code/05_statistics/long5_stats.py,2033,长预算五站/六站汇总
+04_code,04_code/06_figures/fig_decision_rule_final.py,2555,图 7 出图
+04_code,04_code/06_figures/fig_external_vs_main_final.py,2919,图 8 出图
+04_code,04_code/06_figures/fig_paper_budget_gain.py,10957,补充：双面板预算图
+04_code,04_code/06_figures/gen_exp_figs_v2.py,6033,图 3–6 出图
+04_code,04_code/07_data_pipeline/build_competition_panel.py,2808,竞赛数据转 30 分钟面板
+04_code,04_code/07_data_pipeline/build_hourly_panel.py,12579,小时级面板构建
+04_code,04_code/07_data_pipeline/build_weather.py,2912,Open-Meteo 历史预报抓取
+04_code,04_code/common_paths.py,1360,路径解析入口：RES_DIR / FIG_DIR / DATA_DIR，支持 E2_* 环境变量
+05_protocol,05_protocol/e2_validation_20261120.md,9555,实验验证记录
+05_protocol,05_protocol/panel_report_20261120.md,5786,九站面板覆盖与数据质量
+requirements.txt,requirements.txt,523,依赖清单
+run_all.ps1,run_all.ps1,2969,一键复现脚本（-Training 连训练一起跑）
