@@ -93,7 +93,6 @@
 04_code,04_code/07_data_pipeline/build_competition_panel.py,2810,竞赛数据转 30 分钟面板
 04_code,04_code/07_data_pipeline/build_hourly_panel.py,12593,小时级面板构建
 04_code,04_code/07_data_pipeline/build_weather.py,2914,Open-Meteo 历史预报抓取
-04_code,04_code/__pycache__/common_paths.cpython-311.pyc,2213,
 04_code,04_code/common_paths.py,1580,路径解析入口：RES_DIR / FIG_DIR / DATA_DIR，支持 E2_* 环境变量
 05_protocol,05_protocol/e2_validation_20261120.md,9555,实验验证记录
 05_protocol,05_protocol/panel_report_20261120.md,5786,九站面板覆盖与数据质量
