@@ -5,16 +5,29 @@
 输出 results/e2_transfer.csv
 用法：python -u code/e2_transfer.py [--seeds 3] [--budgets 7 30 90] [--folds 0 1 2]
 """
+
+import os as _os
+import sys as _sys
+from pathlib import Path as _Path
+
+_CODE_DIR = _Path(__file__).resolve().parents[1]
+for _p in (str(_CODE_DIR), str(_CODE_DIR / "01_core")):
+    if _p not in _sys.path:
+        _sys.path.insert(0, _p)
+from common_paths import (  # noqa: E402
+    CODE_DIR, DATA_DIR, FIG_DIR, RAW_DIR, RES_DIR, ROOT,
+)
 import argparse
 import os
+import sys
 
 import numpy as np
 import pandas as pd
 import torch
 import torch.nn as nn
 
-PANEL = r"E:\project\2026-last\data\panel\hourly"
-RES = r"E:\project\2026-last\results"
+PANEL = str(DATA_DIR / "panel" / "hourly")
+RES = str(RES_DIR)
 SEQ, PRED = 48, 24
 NIGHT = set(list(range(0, 6)) + list(range(19, 24)))
 CLEAN = os.environ.get("CLEAN_DATA", "0") == "1"
@@ -44,6 +57,13 @@ def load_site(site, t_end, scale_override=None):
     elif pd.notna(cap):
         scale = float(cap)
     else:
+        # 缺铭牌容量时的回退：默认直接报错。p99 窗口若跨过测试起点即构成信息泄漏，
+        # 因此只有显式设置 E2_ALLOW_P99_FALLBACK=1 才允许回退（仅用于旧结果对照）。
+        msg = ("[capacity] {} has no capacity_kwp; the p99 fallback estimated on data "
+               "before {} is NOT the nameplate protocol.".format(site, t_end))
+        if os.environ.get("E2_ALLOW_P99_FALLBACK", "0") != "1":
+            raise ValueError(msg + " Set E2_ALLOW_P99_FALLBACK=1 only for legacy runs.")
+        print(msg, file=sys.stderr)
         pre = s.loc[:t_end - pd.Timedelta(days=1)]
         scale = float(np.nanpercentile(pre[pre > 0], 99)) if (pre > 0).any() else 1.0
     scale = max(scale, 1e-6)

@@ -1,0 +1,11 @@
+site,plant,province,capacity_kwp,capacity_source,note
+gd_zhongshan,中山—泛达智能,广东,167.0,plant_record,长期使用
+gd_xiaolan,小榄,广东,50.0,plant_record,长期使用
+hn_dongfanghong,长沙东方红,湖南,124.2,plant_record,长期使用
+hn_aieryanke,爱尔眼科,湖南,77.76,plant_record,长期使用
+gd_jiangmen,江门—宏美,广东,2963.4,plant_record,2026-11-27 补录
+ah_tongfeng_1,铜峰电子1期,安徽,4003.45,plant_record,2026-11-26 补录；面板峰值 6417 kW = 1.60×，6 个尖峰均在 2026-07~09 测试窗口之后
+ah_tongfeng_2,铜峰电子2期,安徽,7000.02,plant_record,2026-11-26 补录
+sd_jinqiao,山东金桥,山东,1840.0,plant_record,2026-11-27 补录（源站）
+hn_lugu,麓谷,湖南,1009.8,plant_record,2026-11-27 补录（源站）；白昼可用率 79.9%
+jx_hengxi,横溪,江西,,unavailable,桥接站，不参与主矩阵；无铭牌故未使用

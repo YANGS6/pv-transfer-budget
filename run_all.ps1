@@ -1,4 +1,4 @@
-<#
+﻿<#
     Read-only verification is the default. RebuildDerived and Training write files.
 
     Usage:
@@ -51,16 +51,16 @@ if ($Training) {
 
 Step "DM combination (Holm)"          "04_code\05_statistics\dm_brown.py"
 Step "DM fold-correlation sensitivity" "04_code\05_statistics\dm_sensitivity.py"
+Step "DM family-size x dependence"    "04_code\05_statistics\dm_families.py"
 Step "decision rule table"            "04_code\04_decision_rule\decision_rule_final.py"
 Step "long-budget 5/6-site summary"   "04_code\05_statistics\long5_stats.py"
 Step "TOST equivalence tests"         "04_code\05_statistics\analyze_tost.py"
 Step "paper tables"                   "04_code\05_statistics\build_paper_tables.py"
 
+Step "verify package"                 "04_code\05_statistics\verify_package.py"
 Step "figures 3-6"                    "04_code\06_figures\gen_exp_figs_v2.py"
 Step "figure 7"                       "04_code\06_figures\fig_decision_rule_final.py"
 Step "figure 8"                       "04_code\06_figures\fig_external_vs_main_final.py"
-Step "manuscript tables and embedded figures" "04_code\05_statistics\sync_manuscript_artifacts.py"
-Step "file manifest"                   "04_code\05_statistics\build_manifest.py"
 
 Write-Host ""
 Write-Host "done." -ForegroundColor Green

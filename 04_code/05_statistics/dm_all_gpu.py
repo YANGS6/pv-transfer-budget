@@ -7,6 +7,18 @@
   (target x budget x source) cells and labelled exploratory
 Output: results/dm_all.csv, results/dm_all_summary.csv
 """
+
+import os as _os
+import sys as _sys
+from pathlib import Path as _Path
+
+_CODE_DIR = _Path(__file__).resolve().parents[1]
+for _p in (str(_CODE_DIR), str(_CODE_DIR / "01_core")):
+    if _p not in _sys.path:
+        _sys.path.insert(0, _p)
+from common_paths import (  # noqa: E402
+    CODE_DIR, DATA_DIR, FIG_DIR, RAW_DIR, RES_DIR, ROOT,
+)
 import argparse
 import os
 import sys
@@ -16,10 +28,10 @@ import pandas as pd
 import torch
 import torch.nn as nn
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, str(CODE_DIR / "01_core"))
 from e2_transfer import FOLDS, GRU, load_site  # noqa: E402
 
-RES = r"E:\project\2026-last\results"
+RES = str(RES_DIR)
 TARGETS = ["gd_zhongshan", "gd_xiaolan", "hn_dongfanghong", "hn_aieryanke",
            "ah_tongfeng_1", "ah_tongfeng_2"]
 SOURCES = ["sd_jinqiao", "gd_jiangmen", "hn_lugu"]

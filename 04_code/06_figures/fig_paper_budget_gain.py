@@ -1,5 +1,17 @@
 # -*- coding: utf-8 -*-
 """Build the budget-effect figure from the experiment CSVs."""
+
+import os as _os
+import sys as _sys
+from pathlib import Path as _Path
+
+_CODE_DIR = _Path(__file__).resolve().parents[1]
+for _p in (str(_CODE_DIR), str(_CODE_DIR / "01_core")):
+    if _p not in _sys.path:
+        _sys.path.insert(0, _p)
+from common_paths import (  # noqa: E402
+    CODE_DIR, DATA_DIR, FIG_DIR, RAW_DIR, RES_DIR, ROOT,
+)
 from pathlib import Path
 import csv
 import json
@@ -7,9 +19,8 @@ import math
 import os
 import subprocess
 
-ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "results"
-FIGURES = ROOT / "figures"
+RESULTS = RES_DIR
+FIGURES = FIG_DIR
 SVG_PATH = FIGURES / "paper_budget_gain.svg"
 PNG_PATH = FIGURES / "paper_budget_gain.png"
 NODE = Path(r"C:\Users\tiancai\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe")

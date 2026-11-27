@@ -6,6 +6,18 @@
 - 目标 c1/c2/c5，源 c3/c4/c6 + none；预算 7/30/90 天；折 2019-12、2020-03
 输出 results/e2_competition.csv
 """
+
+import os as _os
+import sys as _sys
+from pathlib import Path as _Path
+
+_CODE_DIR = _Path(__file__).resolve().parents[1]
+for _p in (str(_CODE_DIR), str(_CODE_DIR / "01_core")):
+    if _p not in _sys.path:
+        _sys.path.insert(0, _p)
+from common_paths import (  # noqa: E402
+    CODE_DIR, DATA_DIR, FIG_DIR, RAW_DIR, RES_DIR, ROOT,
+)
 import argparse
 import os
 
@@ -14,8 +26,8 @@ import pandas as pd
 import torch
 import torch.nn as nn
 
-PANEL = r"E:\project\2026-last\data\panel\competition"
-RES = r"E:\project\2026-last\results"
+PANEL = str(DATA_DIR / "panel" / "competition")
+RES = str(RES_DIR)
 SEQ, PRED = 48, 48
 NIGHT = set(list(range(0, 6)) + list(range(19, 24)))
 FOLDS = [("2019-12-01", "2020-01-09"), ("2020-03-15", "2020-04-23")]

@@ -8,15 +8,27 @@
 - results/fleet_coverage.csv       每站覆盖/缺测汇总
 - results/fleet_missingness.csv    每站逐列非空率/零值率
 """
+
+import os as _os
+import sys as _sys
+from pathlib import Path as _Path
+
+_CODE_DIR = _Path(__file__).resolve().parents[1]
+for _p in (str(_CODE_DIR), str(_CODE_DIR / "01_core")):
+    if _p not in _sys.path:
+        _sys.path.insert(0, _p)
+from common_paths import (  # noqa: E402
+    CODE_DIR, DATA_DIR, FIG_DIR, RAW_DIR, RES_DIR, ROOT,
+)
 import glob
 import os
 
 import numpy as np
 import pandas as pd
 
-RAW = r"E:\project\2026-7-pollution on pv\01_raw_data"
-OUT = r"E:\project\2026-last\data\panel"
-RES = r"E:\project\2026-last\results"
+RAW = _os.environ.get("E2_RAW_POLLUTION", str(DATA_DIR / "raw_original"))
+OUT = str(DATA_DIR / "panel")
+RES = str(RES_DIR)
 os.makedirs(os.path.join(OUT, "hourly"), exist_ok=True)
 
 TIME_CANDS = ["统计时间", "时间", "timestamp", "date_time", "time", "日期", "date"]
@@ -174,17 +186,17 @@ def load_jx():
 SITES = [
     dict(id="gd_zhongshan", prov="广东", plant="中山—泛达智能", cap=167.0, kind="gd15",
          glob=os.path.join(RAW, "广东", "中山—泛达智能", "**", "*.csv")),
-    dict(id="gd_jiangmen", prov="广东", plant="江门—宏美", cap=None, kind="gd15",
+    dict(id="gd_jiangmen", prov="广东", plant="江门—宏美", cap=2963.4, kind="gd15",
          glob=os.path.join(RAW, "广东", "江门—宏美", "**", "*.csv")),
     dict(id="gd_xiaolan", prov="广东", plant="小榄", cap=50.0, kind="gd15",
          glob=os.path.join(RAW, "广东", "小榄", "*.csv")),
-    dict(id="ah_tongfeng_1", prov="安徽", plant="铜峰电子1期", cap=None, kind="ah",
+    dict(id="ah_tongfeng_1", prov="安徽", plant="铜峰电子1期", cap=4003.45, kind="ah",
          glob=os.path.join(RAW, "安徽", "铜峰电子", "1期", "**", "*.csv")),
-    dict(id="ah_tongfeng_2", prov="安徽", plant="铜峰电子2期", cap=None, kind="ah",
+    dict(id="ah_tongfeng_2", prov="安徽", plant="铜峰电子2期", cap=7000.02, kind="ah",
          glob=os.path.join(RAW, "安徽", "铜峰电子", "2期", "**", "*.csv")),
-    dict(id="sd_jinqiao", prov="山东", plant="山东金桥", cap=None, kind="sd",
+    dict(id="sd_jinqiao", prov="山东", plant="山东金桥", cap=1840.0, kind="sd",
          glob=os.path.join(RAW, "山东", "**", "*.csv")),
-    dict(id="hn_lugu", prov="湖南", plant="麓谷", cap=None, kind="fusion",
+    dict(id="hn_lugu", prov="湖南", plant="麓谷", cap=1009.8, kind="fusion",
          glob=os.path.join(RAW, "湖南", "麓谷", "*小时级*合并*.csv")),
     dict(id="hn_dongfanghong", prov="湖南", plant="长沙东方红", cap=124.2, kind="fusion",
          glob=os.path.join(RAW, "湖南", "长沙东方红", "*小时级*.csv")),

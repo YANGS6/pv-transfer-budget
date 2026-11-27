@@ -4,6 +4,18 @@
 (a) transfer gain vs validation-selected scratch and vs oracle-best scratch
 (b) scratch test nRMSE vs training epochs (overfitting check), 7/30/180 days
 """
+
+import os as _os
+import sys as _sys
+from pathlib import Path as _Path
+
+_CODE_DIR = _Path(__file__).resolve().parents[1]
+for _p in (str(_CODE_DIR), str(_CODE_DIR / "01_core")):
+    if _p not in _sys.path:
+        _sys.path.insert(0, _p)
+from common_paths import (  # noqa: E402
+    CODE_DIR, DATA_DIR, FIG_DIR, RAW_DIR, RES_DIR, ROOT,
+)
 import os
 
 import matplotlib
@@ -12,8 +24,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-RES = r"E:\project\2026-last\results"
-FIG = r"E:\project\2026-last\figures"
+RES = str(RES_DIR)
+FIG = str(FIG_DIR)
 
 
 def main():
@@ -47,7 +59,7 @@ def main():
     bx.legend(frameon=False, fontsize=8)
 
     fig.tight_layout()
-    p = os.path.join(FIG, "fig_decision_rule.png")
+    p = os.path.join(FIG, "fig07_decision_rule.png")
     fig.savefig(p, dpi=300, bbox_inches="tight")
     print(p)
     print(d.to_string(index=False))

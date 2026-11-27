@@ -1,12 +1,24 @@
 # -*- coding: utf-8 -*-
 """Long-budget statistics on the 5 stations with 3 folds (Aier excluded)."""
+
+import os as _os
+import sys as _sys
+from pathlib import Path as _Path
+
+_CODE_DIR = _Path(__file__).resolve().parents[1]
+for _p in (str(_CODE_DIR), str(_CODE_DIR / "01_core")):
+    if _p not in _sys.path:
+        _sys.path.insert(0, _p)
+from common_paths import (  # noqa: E402
+    CODE_DIR, DATA_DIR, FIG_DIR, RAW_DIR, RES_DIR, ROOT,
+)
 import os
 
 import numpy as np
 import pandas as pd
 from scipy import stats
 
-RES = r"E:\project\2026-last\results"
+RES = str(RES_DIR)
 SRC = {
     "orig": [("e2_expand_long.csv", 120), ("e2_expand_mid.csv", 150), ("e2_expand_long.csv", 180)],
     "s2": [("e2_expand_s2.csv", 120), ("e2_expand_s2.csv", 180)],
