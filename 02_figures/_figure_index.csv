@@ -2,8 +2,8 @@
 fig01_study_framework.png,图 1 研究框架与证据边界,111029,svg
 fig02_evaluation_protocol.png,图 2 时间切分与两条训练路径,136314,svg
 fig03_budget_curve.png,图 3 迁移增益随目标历史预算的变化,179574,png only
-fig04_absolute_error.png,图 4 从零与迁移的绝对白昼 nRMSE,164896,png only
-fig05_per_site_grid.png,图 5 各目标站逐预算迁移相对变化,112777,png only
-fig06_source_spread.png,图 6 三源 nRMSE 极差随预算变化,131181,png only
-fig07_decision_rule.png,图 7 迁移 vs 两种从零参考 + 过拟合检查,249618,png only
-fig08_external_vs_main.png,图 8 外部基准与主矩阵对比,226445,png only
+fig04_absolute_error.png,图 4 从零与迁移的绝对白昼 nRMSE,164609,png only
+fig05_per_site_grid.png,图 5 逐站 × 逐预算热力图,117346,png only
+fig06_source_spread.png,源站极差（已移入补充材料 图 S4）,131184,png only
+fig07_decision_rule.png,图 6 轮次选择的描述性对照,247166,png only
+fig08_external_vs_main.png,图 7 外部基准与主矩阵对比,226445,png only

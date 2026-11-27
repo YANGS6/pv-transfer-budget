@@ -1,6 +1,7 @@
 ﻿category,path,bytes,purpose
 .gitattributes,.gitattributes,318,打包文件：.gitattributes
 .gitignore,.gitignore,233,打包文件：.gitignore
+01_paper,01_paper/archive/_before_restructure.docx,1423191,正文重构前的备份（19 页，8 表 8 图）
 01_paper,01_paper/archive/paper_before_final_reconcile_20261127.docx,1305686,统一前的旧正文（仅留档）
 01_paper,01_paper/archive/parallel_package_20261127/build_manifest.py,2195,旧打包件脚本：生成清单（依赖过期主矩阵）
 01_paper,01_paper/archive/parallel_package_20261127/build_paper_tables.py,5072,旧打包件脚本：重出论文表（依赖过期主矩阵）
@@ -12,16 +13,16 @@
 01_paper,01_paper/archive/supplementary_before_final_reconcile_20261127.docx,302677,统一前的旧补充材料（仅留档）
 01_paper,01_paper/audit_and_update_20261127.md,4804,第一轮审查记录：尺度泄漏、未播种初始化
 01_paper,01_paper/audit_round2_20261127.md,10588,第二轮审查记录：purge 定义、长预算口径、PatchTST、DM 敏感性
-01_paper,01_paper/paper_sci_draft_zh_final_reconciled_20261127.docx,1423191,论文正文（已统一到最终一代结果）
-01_paper,01_paper/supplementary_zh.docx,302666,补充材料（S4/S5/S5b/S10 已按最终结果重出）
-02_figures,02_figures/_figure_index.csv,702,图号→题注→文件索引
+01_paper,01_paper/paper_sci_draft_zh_final_reconciled_20261127.docx,1309038,论文正文（已统一到最终一代结果）
+01_paper,01_paper/supplementary_zh.docx,415349,补充材料（S4/S5/S5b/S10 已按最终结果重出）
+02_figures,02_figures/_figure_index.csv,681,图号→题注→文件索引
 02_figures,02_figures/fig01_study_framework.png,111029,图 1 研究框架与证据边界
 02_figures,02_figures/fig01_study_framework.svg,6181,图 1 矢量版
 02_figures,02_figures/fig02_evaluation_protocol.png,136314,图 2 时间切分与两条训练路径
 02_figures,02_figures/fig02_evaluation_protocol.svg,8111,图 2 矢量版
 02_figures,02_figures/fig03_budget_curve.png,179574,图 3 迁移增益随预算变化（核心图）
 02_figures,02_figures/fig04_absolute_error.png,164609,图 4 两臂绝对白昼 nRMSE
-02_figures,02_figures/fig05_per_site_grid.png,112881,图 5 逐站逐预算热力网格
+02_figures,02_figures/fig05_per_site_grid.png,117346,图 5 逐站逐预算热力网格
 02_figures,02_figures/fig06_source_spread.png,131184,图 6 三源极差随预算变化
 02_figures,02_figures/fig07_decision_rule.png,247166,图 7 迁移 vs 两种从零参考 + 过拟合检查（标签与 §4.6 对齐）
 02_figures,02_figures/fig08_external_vs_main.png,226445,图 8 外部基准 vs 主矩阵
