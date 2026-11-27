@@ -8,26 +8,15 @@
 - results/fleet_coverage.csv       每站覆盖/缺测汇总
 - results/fleet_missingness.csv    每站逐列非空率/零值率
 """
-import os as _os
-import sys as _sys
-from pathlib import Path as _Path
-
-_CODE_DIR = _Path(__file__).resolve().parents[1]
-for _p in (str(_CODE_DIR), str(_CODE_DIR / "01_core")):
-    if _p not in _sys.path:
-        _sys.path.insert(0, _p)
-from common_paths import (  # noqa: E402
-    CODE_DIR, DATA_DIR, FIG_DIR, RAW_DIR, RES_DIR, ROOT,
-)
 import glob
 import os
 
 import numpy as np
 import pandas as pd
 
-RAW = _os.environ.get("E2_RAW_POLLUTION", str(DATA_DIR / "raw_original"))
-OUT = str(DATA_DIR / "panel")
-RES = str(RES_DIR)
+RAW = r"E:\project\2026-7-pollution on pv\01_raw_data"
+OUT = r"E:\project\2026-last\data\panel"
+RES = r"E:\project\2026-last\results"
 os.makedirs(os.path.join(OUT, "hourly"), exist_ok=True)
 
 TIME_CANDS = ["统计时间", "时间", "timestamp", "date_time", "time", "日期", "date"]

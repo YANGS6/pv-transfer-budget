@@ -12,17 +12,6 @@ Unified protocol with the main matrix:
   - 3 rolling folds, 2 seeds
 Output: results/e2c_external.csv
 """
-import os as _os
-import sys as _sys
-from pathlib import Path as _Path
-
-_CODE_DIR = _Path(__file__).resolve().parents[1]
-for _p in (str(_CODE_DIR), str(_CODE_DIR / "01_core")):
-    if _p not in _sys.path:
-        _sys.path.insert(0, _p)
-from common_paths import (  # noqa: E402
-    CODE_DIR, DATA_DIR, FIG_DIR, RAW_DIR, RES_DIR, ROOT,
-)
 import argparse
 import os
 import sys
@@ -32,10 +21,10 @@ import pandas as pd
 import torch
 import torch.nn as nn
 
-sys.path.insert(0, str(CODE_DIR / "01_core"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from e2_competition import GRU, load_site  # noqa: E402
 
-RES = str(RES_DIR)
+RES = r"E:\project\2026-last\results"
 SITES = [f"c{i}" for i in range(1, 9)]
 FOLDS = [("2019-10-01", "2019-11-09"),
          ("2019-12-01", "2020-01-09"),

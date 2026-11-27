@@ -5,17 +5,6 @@
 输出 results/e2_transfer.csv
 用法：python -u code/e2_transfer.py [--seeds 3] [--budgets 7 30 90] [--folds 0 1 2]
 """
-import os as _os
-import sys as _sys
-from pathlib import Path as _Path
-
-_CODE_DIR = _Path(__file__).resolve().parents[1]
-for _p in (str(_CODE_DIR), str(_CODE_DIR / "01_core")):
-    if _p not in _sys.path:
-        _sys.path.insert(0, _p)
-from common_paths import (  # noqa: E402
-    CODE_DIR, DATA_DIR, FIG_DIR, RAW_DIR, RES_DIR, ROOT,
-)
 import argparse
 import os
 
@@ -24,8 +13,8 @@ import pandas as pd
 import torch
 import torch.nn as nn
 
-PANEL = str(DATA_DIR / "panel" / "hourly")
-RES = str(RES_DIR)
+PANEL = r"E:\project\2026-last\data\panel\hourly"
+RES = r"E:\project\2026-last\results"
 SEQ, PRED = 48, 24
 NIGHT = set(list(range(0, 6)) + list(range(19, 24)))
 CLEAN = os.environ.get("CLEAN_DATA", "0") == "1"

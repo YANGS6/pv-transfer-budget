@@ -4,26 +4,15 @@
 输出 data/panel/competition/<site>.csv：timestamp, power_mw, ghi, dni, temp, rh, atm, capacity_mw
 site3 的 processed 只有 7 个月，用 raw（18.5 个月）；其余用 processed。
 """
-import os as _os
-import sys as _sys
-from pathlib import Path as _Path
-
-_CODE_DIR = _Path(__file__).resolve().parents[1]
-for _p in (str(_CODE_DIR), str(_CODE_DIR / "01_core")):
-    if _p not in _sys.path:
-        _sys.path.insert(0, _p)
-from common_paths import (  # noqa: E402
-    CODE_DIR, DATA_DIR, FIG_DIR, RAW_DIR, RES_DIR, ROOT,
-)
 import glob
 import os
 
 import numpy as np
 import pandas as pd
 
-RAW = str(DATA_DIR / "raw_original" / "data_original" / "solar_stations")
-PROC = str(DATA_DIR / "raw_processed" / "data_processed" / "solar_stations")
-OUT = str(DATA_DIR / "panel" / "competition")
+RAW = r"E:\project\2026-last\data\raw_original\data_original\solar_stations"
+PROC = r"E:\project\2026-last\data\raw_processed\data_processed\solar_stations"
+OUT = r"E:\project\2026-last\data\panel\competition"
 
 # 文件名里的额定容量（MW）
 CAP = {1: 50, 2: 130, 3: 30, 4: 130, 5: 110, 6: 35, 7: 30, 8: 30}

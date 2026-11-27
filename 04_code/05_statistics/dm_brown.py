@@ -9,24 +9,13 @@ differentials. Holm is applied across the 72 cells.
 
 Output: results/dm_brown_summary.csv
 """
-import os as _os
-import sys as _sys
-from pathlib import Path as _Path
-
-_CODE_DIR = _Path(__file__).resolve().parents[1]
-for _p in (str(_CODE_DIR), str(_CODE_DIR / "01_core")):
-    if _p not in _sys.path:
-        _sys.path.insert(0, _p)
-from common_paths import (  # noqa: E402
-    CODE_DIR, DATA_DIR, FIG_DIR, RAW_DIR, RES_DIR, ROOT,
-)
 import os
 
 import numpy as np
 import pandas as pd
 from scipy import stats
 
-RES = str(RES_DIR)
+RES = r"E:\project\2026-last\results"
 
 
 def dm_stat(d, lag=23):

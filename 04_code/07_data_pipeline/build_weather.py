@@ -6,17 +6,6 @@
 - 2026-7-pollution on pv\\2026-test\\environment_expansion_v3\\weather_raw
 输出：data/panel/weather/<site>.csv，列 timestamp, ghi, dir, dif, temp, cloud, rh, wind, precip
 """
-import os as _os
-import sys as _sys
-from pathlib import Path as _Path
-
-_CODE_DIR = _Path(__file__).resolve().parents[1]
-for _p in (str(_CODE_DIR), str(_CODE_DIR / "01_core")):
-    if _p not in _sys.path:
-        _sys.path.insert(0, _p)
-from common_paths import (  # noqa: E402
-    CODE_DIR, DATA_DIR, FIG_DIR, RAW_DIR, RES_DIR, ROOT,
-)
 import glob
 import io
 import json
@@ -25,10 +14,10 @@ import os
 import pandas as pd
 
 SRC = [
-    _os.environ.get("E2_WEATHER_A", str(DATA_DIR / "weather_raw_a")),
-    _os.environ.get("E2_WEATHER_B", str(DATA_DIR / "weather_raw_b")),
+    r"E:\project\2026-7-pollution on pv\01_raw_data\environment_data\day_ahead_forecast_v1\weather_raw",
+    r"E:\project\2026-7-pollution on pv\2026-test\environment_expansion_v3\weather_raw",
 ]
-OUT = str(DATA_DIR / "panel" / "weather")
+OUT = r"E:\project\2026-last\data\panel\weather"
 
 # 场站 → 预报站点（长沙三站共用东方红城区格点；安徽无 day-ahead，暂不映射）
 MAP = {

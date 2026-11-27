@@ -1,5 +1,7 @@
 # 跨站光伏功率预测迁移价值研究 —— 结果归档
 
+> **本文件为旧版说明，数字、图表复现口径和命令已过期。请以 [README_FINAL.md](README_FINAL.md) 和 [REPRODUCIBILITY_STATUS.md](REPRODUCIBILITY_STATUS.md) 为准。旧版内容仅为追溯保留，不应据此投稿或复算。**
+
 本目录把论文所需的**图、表、数据、代码**按类别整理好，按 `编号 + 用途` 命名，可直接用于投稿、答辩、复现或后续实验。
 
 > 论文题目：**目标历史预算下的跨站光伏功率预测迁移价值 —— 真实分布式光伏场站群上的预算扩展评估**
@@ -31,8 +33,9 @@ clean-result/
 ├── requirements.txt                依赖清单
 ├── run_all.ps1                     一键复现脚本（默认只跑统计+出图，约 2 分钟）
 ├── 01_paper/                       论文与审查记录
-│   ├── paper_sci_draft_zh_expanded_figures.docx   正文（15 页，8 图 8 表）
-│   ├── supplementary_zh.docx                      补充材料（13 表 3 图）
+│   ├── paper_sci_draft_zh_final_reconciled_20261127.docx   正文（最终版，19 页，8 图 8 表）
+│   ├── supplementary_zh.docx                      补充材料（13 表 3 图，已按最终结果重出）
+│   ├── archive/                                   统一之前的旧稿（仅留档，勿引用）
 │   ├── audit_and_update_20261127.md              第一轮审查：尺度泄漏、播种缺陷
 │   └── audit_round2_20261127.md                  第二轮审查：purge 定义、口径、PatchTST、DM 敏感性
 ├── 02_figures/                     8 张正文图（文件编号 = 正文图号）
@@ -71,6 +74,8 @@ clean-result/
 ---
 
 ## 3. 关键结果速查
+
+> **版本锁定**：以下数字全部来自 2026-11-27 11:22–16:57 生成的那一代结果（九个场站铭牌容量全部就位 + 模型构造前播种）。更早的 `*_seedfix`、`*_scaleleak`、`*_srcp99` 文件属于修复前口径，**不要引用**。`03_results/CHECKSUMS.sha256` 给出 24 个原始 CSV 的指纹，用于检测是否被覆盖。
 
 ### 3.1 主结果：迁移相对从零的 nRMSE 变化（负值 = 迁移更准）
 

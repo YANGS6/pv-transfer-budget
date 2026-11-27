@@ -1,16 +1,14 @@
 <#
-    One-click reproduction of the archived results.
+    Read-only verification is the default. RebuildDerived and Training write files.
 
-    Usage (from the clean-result folder):
-        .\run_all.ps1                 # statistics + figures only  (~2 min, CPU)
-        .\run_all.ps1 -Training       # also rerun the training matrices  (hours, GPU)
-        .\run_all.ps1 -Python "D:\python64\python.exe"
-
-    Everything writes back into 03_results\raw and 02_figures by default,
-    overwriting them with identical content (the runs are deterministic).
-    Set $env:E2_OUT / $env:E2_FIG first if you want an isolated run.
+    Usage:
+        .\run_all.ps1
+        .\run_all.ps1 -RebuildDerived
+        $env:E2_DATA = "D:\private-pv-data"
+        .\run_all.ps1 -Training -Device cuda
 #>
 param(
+    [switch]$RebuildDerived,
     [switch]$Training,
     [string]$Python = "python",
     [string]$Device = "cuda"
@@ -19,6 +17,12 @@ param(
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
+
+if (-not $RebuildDerived -and -not $Training) {
+    & $Python "04_code\05_statistics\verify_package.py"
+    if ($LASTEXITCODE -ne 0) { throw "package verification failed" }
+    return
+}
 
 function Step($label, $script, $extra) {
     Write-Host ""
@@ -30,6 +34,9 @@ function Step($label, $script, $extra) {
 }
 
 if ($Training) {
+    if (-not $env:E2_DATA -or -not (Test-Path -LiteralPath $env:E2_DATA)) {
+        throw "Training requires E2_DATA to point to the prepared source-data directory. No training was started."
+    }
     Write-Host "TRAINING MODE: this takes several hours on a single GPU." -ForegroundColor Yellow
     Step "main matrix 7/14/30/90 d"  "04_code\02_main_matrix\e2_expand_val_nrmse.py" @("--device", $Device)
     Step "main matrix 120/180 d"     "04_code\02_main_matrix\e2_expand_long.py"     @("--device", $Device)
@@ -47,10 +54,13 @@ Step "DM fold-correlation sensitivity" "04_code\05_statistics\dm_sensitivity.py"
 Step "decision rule table"            "04_code\04_decision_rule\decision_rule_final.py"
 Step "long-budget 5/6-site summary"   "04_code\05_statistics\long5_stats.py"
 Step "TOST equivalence tests"         "04_code\05_statistics\analyze_tost.py"
+Step "paper tables"                   "04_code\05_statistics\build_paper_tables.py"
 
 Step "figures 3-6"                    "04_code\06_figures\gen_exp_figs_v2.py"
 Step "figure 7"                       "04_code\06_figures\fig_decision_rule_final.py"
 Step "figure 8"                       "04_code\06_figures\fig_external_vs_main_final.py"
+Step "manuscript tables and embedded figures" "04_code\05_statistics\sync_manuscript_artifacts.py"
+Step "file manifest"                   "04_code\05_statistics\build_manifest.py"
 
 Write-Host ""
 Write-Host "done." -ForegroundColor Green

@@ -1,16 +1,5 @@
 # -*- coding: utf-8 -*-
 """Regenerate the four data figures of the expanded manuscript from canonical CSVs."""
-import os as _os
-import sys as _sys
-from pathlib import Path as _Path
-
-_CODE_DIR = _Path(__file__).resolve().parents[1]
-for _p in (str(_CODE_DIR), str(_CODE_DIR / "01_core")):
-    if _p not in _sys.path:
-        _sys.path.insert(0, _p)
-from common_paths import (  # noqa: E402
-    CODE_DIR, DATA_DIR, FIG_DIR, RAW_DIR, RES_DIR, ROOT,
-)
 from pathlib import Path
 
 import matplotlib
@@ -19,8 +8,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-RES = RES_DIR
-FIG = FIG_DIR
+ROOT = Path(__file__).resolve().parents[1]
+RES = ROOT / "results"
+FIG = ROOT / "figures"
 BUDGETS = [7, 14, 30, 60, 90, 120, 150, 180]
 NAMES = {
     "ah_tongfeng_1": "Tongfeng-1", "ah_tongfeng_2": "Tongfeng-2",
@@ -68,7 +58,7 @@ def budget_fig(d):
     ax.grid(axis="y", color="#dddddd", lw=0.6)
     ax.legend(frameon=False, fontsize=8, loc="lower right")
     fig.tight_layout()
-    p = FIG / "fig03_budget_curve.png"; fig.savefig(p, dpi=300, bbox_inches="tight"); plt.close(fig)
+    p = FIG / "exp_budget.png"; fig.savefig(p, dpi=300, bbox_inches="tight"); plt.close(fig)
     return p
 
 
@@ -87,7 +77,7 @@ def abs_fig(d):
     ax.grid(axis="y", color="#dddddd", lw=0.6)
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout()
-    p = FIG / "fig04_absolute_error.png"; fig.savefig(p, dpi=300, bbox_inches="tight"); plt.close(fig)
+    p = FIG / "exp_abs.png"; fig.savefig(p, dpi=300, bbox_inches="tight"); plt.close(fig)
     return p
 
 
@@ -110,7 +100,7 @@ def grid_fig(d):
     for ax in axes[1, :]:
         ax.set_xlabel("Budget (days)")
     fig.tight_layout()
-    p = FIG / "fig05_per_site_grid.png"; fig.savefig(p, dpi=300, bbox_inches="tight"); plt.close(fig)
+    p = FIG / "exp_grid.png"; fig.savefig(p, dpi=300, bbox_inches="tight"); plt.close(fig)
     return p
 
 
@@ -126,7 +116,7 @@ def spread_fig(d):
     ax.set_ylabel("Mean source-to-source range (nRMSE)")
     ax.grid(axis="y", color="#dddddd", lw=0.6)
     fig.tight_layout()
-    p = FIG / "fig06_source_spread.png"; fig.savefig(p, dpi=300, bbox_inches="tight"); plt.close(fig)
+    p = FIG / "exp_spread.png"; fig.savefig(p, dpi=300, bbox_inches="tight"); plt.close(fig)
     return p
 
 

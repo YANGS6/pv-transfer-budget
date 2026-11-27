@@ -1,27 +1,17 @@
 # -*- coding: utf-8 -*-
 """Decision-rule table (7) recomputed from canonical CSVs + final scratch curves.
 
-Oracle-best scratch epoch is a descriptive upper bound only (uses test errors).
-The deployable comparator is the validation-selected scratch arm.
+Oracle-best scratch epoch is a test-selected descriptive reference, not a
+deployable strategy or an unbiased upper bound. The deployable comparator is
+the validation-selected scratch arm.
 Output: results/decision_rule_final.csv, results/decision_rule_final_cells.csv
 """
-import os as _os
-import sys as _sys
-from pathlib import Path as _Path
-
-_CODE_DIR = _Path(__file__).resolve().parents[1]
-for _p in (str(_CODE_DIR), str(_CODE_DIR / "01_core")):
-    if _p not in _sys.path:
-        _sys.path.insert(0, _p)
-from common_paths import (  # noqa: E402
-    CODE_DIR, DATA_DIR, FIG_DIR, RAW_DIR, RES_DIR, ROOT,
-)
 import os
 
 import numpy as np
 import pandas as pd
 
-RES = str(RES_DIR)
+RES = r"E:\project\2026-last\results"
 BUDGETS = [7, 14, 30, 60, 90, 120, 150, 180]
 
 

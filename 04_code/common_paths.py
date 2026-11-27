@@ -6,8 +6,11 @@ Layout assumed:  <root>/04_code/<category>/<script>.py
                  <root>/02_figures/*.png          figures
                  <root>/data/...                  raw panels (not shipped; supply your own)
 
-By default every script reads AND writes 03_results/raw, so a fresh checkout
-reproduces the archived CSVs in place (the runs are deterministic).
+The training and analysis scripts resolve their result directory to
+03_results/raw by default, and figure scripts resolve their output to
+02_figures. These scripts may overwrite derived or archived outputs.
+run_all.ps1 is read-only by default; use -RebuildDerived to regenerate tables
+and figures, or -Training to rerun model training with authorized source data.
 
 Environment overrides
   E2_OUT   read/write directory for result CSVs  (default: <root>/03_results/raw)
