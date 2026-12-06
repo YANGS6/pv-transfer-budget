@@ -1,0 +1,10 @@
+﻿dataset,model,target_gain_pct,max_budget_days
+Main matrix (six sites),exponential  a*exp(-B/tau)+c,-10.0,15.6
+Main matrix (six sites),exponential  a*exp(-B/tau)+c,-5.0,26.0
+Main matrix (six sites),exponential  a*exp(-B/tau)+c,-2.0,
+Main matrix (five sites),exponential  a*exp(-B/tau)+c,-10.0,16.3
+Main matrix (five sites),exponential  a*exp(-B/tau)+c,-5.0,28.7
+Main matrix (five sites),exponential  a*exp(-B/tau)+c,-2.0,
+External benchmark (8 sites),logarithmic  a+b*ln(B),-10.0,36.7
+External benchmark (8 sites),logarithmic  a+b*ln(B),-5.0,108.3
+External benchmark (8 sites),logarithmic  a+b*ln(B),-2.0,207.2

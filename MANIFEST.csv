@@ -1,6 +1,7 @@
 ﻿category,path,bytes,purpose
 .gitattributes,.gitattributes,318,打包文件：.gitattributes
 .gitignore,.gitignore,233,打包文件：.gitignore
+01_paper,01_paper/archive/_before_econ.docx,1309038,加入 §5.4 经济换算前的备份
 01_paper,01_paper/archive/_before_restructure.docx,1423191,正文重构前的备份（19 页，8 表 8 图）
 01_paper,01_paper/archive/paper_before_final_reconcile_20261127.docx,1305686,统一前的旧正文（仅留档）
 01_paper,01_paper/archive/parallel_package_20261127/build_manifest.py,2195,旧打包件脚本：生成清单（依赖过期主矩阵）
@@ -13,8 +14,9 @@
 01_paper,01_paper/archive/supplementary_before_final_reconcile_20261127.docx,302677,统一前的旧补充材料（仅留档）
 01_paper,01_paper/audit_and_update_20261127.md,4804,第一轮审查记录：尺度泄漏、未播种初始化
 01_paper,01_paper/audit_round2_20261127.md,10588,第二轮审查记录：purge 定义、长预算口径、PatchTST、DM 敏感性
-01_paper,01_paper/paper_sci_draft_zh_final_reconciled_20261127.docx,1309038,论文正文（已统一到最终一代结果）
-01_paper,01_paper/supplementary_zh.docx,415349,补充材料（S4/S5/S5b/S10 已按最终结果重出）
+01_paper,01_paper/paper_sci_draft_zh_final_reconciled_20261127.docx,1311219,论文正文（已统一到最终一代结果）
+01_paper,01_paper/paper_sci_draft_zh_final_reconciled_de_defensive_20261128.docx,1307095,【并行变体，未合并】2026-11-28 的另一版措辞改写稿；无 §5.4 经济内容，权威稿仍是 _20261127
+01_paper,01_paper/supplementary_zh.docx,543467,补充材料（S4/S5/S5b/S10 已按最终结果重出）
 02_figures,02_figures/_figure_index.csv,681,图号→题注→文件索引
 02_figures,02_figures/fig01_study_framework.png,111029,图 1 研究框架与证据边界
 02_figures,02_figures/fig01_study_framework.svg,6181,图 1 矢量版
@@ -26,6 +28,7 @@
 02_figures,02_figures/fig06_source_spread.png,131184,图 6 三源极差随预算变化
 02_figures,02_figures/fig07_decision_rule.png,247166,图 7 迁移 vs 两种从零参考 + 过拟合检查（标签与 §4.6 对齐）
 02_figures,02_figures/fig08_external_vs_main.png,226445,图 8 外部基准 vs 主矩阵
+02_figures,02_figures/fig09_scaling_fit.png,145817,图 S5 预算曲线一阶拟合（三套数据）
 03_results,03_results/capacity_map.csv,897,九站铭牌容量与来源（含补录日期与注意事项）
 03_results,03_results/CHECKSUMS.sha256,2156,03_results/raw 下 24 个 CSV 的 SHA-256，用于检测覆盖
 03_results,03_results/diagnostics/e2_expand_seedfix_superseded.csv,88459,【废弃】11-24 主矩阵，早于容量修复，含测试期 p99 泄漏
@@ -68,6 +71,9 @@
 03_results,03_results/table06_per_site.csv,1786,论文表 6：逐站逐预算增益
 03_results,03_results/table07_decision_rule.csv,527,论文表 7：迁移 vs 验证段/事后最优从零
 03_results,03_results/table08_external_benchmark.csv,474,论文表 8：外部 8 站基准
+03_results,03_results/table09_economic_translation.csv,7340,B：预算档的电量与成本换算（逐站 + 六站合计）
+03_results,03_results/table10_budget_scaling_fit.csv,1722,A：四种函数形式的拟合指标（R²、LOOCV、参数）
+03_results,03_results/table11_scaling_inverse.csv,623,A：达到 −10/−5/−2% 增益所需的最大历史天数
 04_code,04_code/01_core/e2_competition.py,6689,外部 8 站基准加载器
 04_code,04_code/01_core/e2_transfer.py,7727,面板加载/GRU/白昼 nRMSE/24h 隔离/铭牌归一化
 04_code,04_code/02_main_matrix/e2_expand_f4.py,6351,秋季折 7/14/30/90 天
@@ -85,6 +91,8 @@
 04_code,04_code/05_statistics/dm_brown.py,3865,相关加权 Stouffer + Holm
 04_code,04_code/05_statistics/dm_families.py,4336,生成四格 DM 表的脚本
 04_code,04_code/05_statistics/dm_sensitivity.py,4104,DM 折间相关敏感性
+04_code,04_code/05_statistics/econ_translation.py,5663,生成 table09 的脚本
+04_code,04_code/05_statistics/fit_budget_scaling.py,8030,生成 table10/11 与 fig09 的脚本
 04_code,04_code/05_statistics/long5_stats.py,2035,长预算五站/六站汇总
 04_code,04_code/05_statistics/verify_package.py,6644,只读完整性校验（run_all.ps1 默认调用）
 04_code,04_code/06_figures/fig_decision_rule_final.py,2557,图 7 出图
