@@ -14,7 +14,7 @@
 01_paper,01_paper/archive/supplementary_before_final_reconcile_20261127.docx,302677,统一前的旧补充材料（仅留档）
 01_paper,01_paper/audit_and_update_20261127.md,4804,第一轮审查记录：尺度泄漏、未播种初始化
 01_paper,01_paper/audit_round2_20261127.md,10588,第二轮审查记录：purge 定义、长预算口径、PatchTST、DM 敏感性
-01_paper,01_paper/paper_sci_draft_zh_final_reconciled_20261127.docx,1311219,论文正文（已统一到最终一代结果）
+01_paper,01_paper/paper_sci_draft_zh_final_reconciled_20261127.docx,1311393,论文正文（已统一到最终一代结果）
 01_paper,01_paper/paper_sci_draft_zh_final_reconciled_de_defensive_20261128.docx,1307095,【并行变体，未合并】2026-11-28 的另一版措辞改写稿；无 §5.4 经济内容，权威稿仍是 _20261127
 01_paper,01_paper/supplementary_zh.docx,543467,补充材料（S4/S5/S5b/S10 已按最终结果重出）
 02_figures,02_figures/_figure_index.csv,681,图号→题注→文件索引
@@ -39,6 +39,7 @@
 03_results,03_results/diagnostics/table_60_150.csv,1041,60/150 天中间汇总
 03_results,03_results/diagnostics/table_90_120.csv,1027,90/120 天中间汇总
 03_results,03_results/diagnostics/tongfeng_capacity_audit.csv,630,铜峰容量/峰值审查
+03_results,03_results/diff_manuscript_variants.md,55514,两份稿子的逐段差异报告（含每处采纳/拒绝的理由依据）
 03_results,03_results/raw/decision_rule_final.csv,527,决策规则汇总
 03_results,03_results/raw/decision_rule_final_cells.csv,51069,决策规则逐 cell 明细
 03_results,03_results/raw/dm_all.csv,46087,DM 逐 cell 统计与损失差分
